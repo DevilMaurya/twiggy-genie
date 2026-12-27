@@ -22,12 +22,8 @@ class Settings(BaseSettings):
     db_statement_timeout_ms: int = 2000
     simulator_step_ms: int = 8000
     cors_origins: str = "http://localhost:3000"
-    restaurants_json_path: str = (
-        "../../1797832421911-twiggy_genie_v1/twiggy_genie_v1/restaurants.json"
-    )
-    dishes_json_path: str = (
-        "../../1797832421911-twiggy_genie_v1/twiggy_genie_v1/dishes.json"
-    )
+    restaurants_json_path: str = "data/restaurants.json"
+    dishes_json_path: str = "data/dishes.json"
     auto_seed_catalog: bool = False
     llm_provider: str = "gemini"  # gemini | groq | openrouter
     llm_api_key: str = ""

@@ -269,6 +269,35 @@ cd TwiggyCodebase\backend
 
 ---
 
+## Free-Tier Cloud Deployment
+
+The entire stack is designed to deploy at **\$0/month (no credit card required)**:
+
+| Layer | Platform | Plan | Key Config |
+| :--- | :--- | :--- | :--- |
+| **PostgreSQL DB** | **Neon** *(or Supabase)* | Free | Serverless Postgres storing users, carts, orders, group orders, and the seeded 120-restaurant / 3,000-dish catalog. |
+| **Backend & `/mcp`** | **Render** *(Web Service)* | Free | Blueprint included at [`render.yaml`](render.yaml). Auto-seeds from bundled `backend/data/*.json` on startup when `AUTO_SEED_CATALOG=true`. |
+| **Frontend (Genie UI)** | **Vercel** *(Hobby)* | Free | Root directory: `frontend`. Set `NEXT_PUBLIC_API_BASE_URL` to your live Render URL. |
+
+> **Free-Tier Sleep & Cold Start Notice (Render):**
+> - **Sleep:** On Render's free plan, the backend Web Service **automatically spins down (sleeps) after ~15 minutes of inactivity**.
+> - **Cold Start:** The **very first request** after sleeping (whether loading `/login`, calling `POST /api/eval/token`, or hitting `POST /mcp`) takes **~30–50 seconds** while the container wakes up and reconnects to PostgreSQL. Subsequent requests respond normally until the next idle window.
+> - **Tip for Evaluators / Demos:** Hit `GET https://<render-url>/health` once before running automated tests or opening the app to warm up the backend.
+
+### Required Environment Variables
+
+**Render (Backend):**
+- `DATABASE_URL` — Neon/Supabase PostgreSQL connection string (`postgresql://...?sslmode=require`)
+- `LLM_PROVIDER` — `gemini` *(or `groq` / `openrouter`)*
+- `GEMINI_API_KEY` — your LLM API key
+- `AUTO_SEED_CATALOG` — `"true"` *(idempotently seeds from `backend/data/restaurants.json` and `backend/data/dishes.json`)*
+- `CORS_ORIGINS` — your Vercel frontend URL (e.g., `https://twiggy-genie.vercel.app`)
+
+**Vercel (Frontend):**
+- `NEXT_PUBLIC_API_BASE_URL` — your live Render backend URL (e.g., `https://twiggy-backend.onrender.com`)
+
+---
+
 ## Running Tests
 
 ```powershell
