@@ -1,0 +1,10 @@
+{
+  "total_run": 30,
+  "passed_count": 30,
+  "task_success_rate": 100.0,
+  "constraint_violations_total": 0,
+  "avg_tool_calls": 2.8666666666666667,
+  "p50_latency_ms": 8340.985,
+  "p95_latency_ms": 38890.15,
+  "total_cost_usd": 0.101842
+}

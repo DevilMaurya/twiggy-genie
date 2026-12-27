@@ -1,0 +1,52 @@
+{
+  "01-14": {
+    "name": "Makar Sankranti / Pongal",
+    "tags": ["festive", "traditional", "sweets"],
+    "cuisines": ["South Indian", "Desserts"]
+  },
+  "01-26": {
+    "name": "Republic Day",
+    "tags": ["festive", "family"],
+    "cuisines": ["North Indian", "Biryani"]
+  },
+  "03-14": {
+    "name": "Holi",
+    "tags": ["sweets", "snacks", "festive"],
+    "cuisines": ["Street Food", "Desserts"]
+  },
+  "03-31": {
+    "name": "Eid-ul-Fitr",
+    "tags": ["biryani", "festive", "desserts"],
+    "cuisines": ["Biryani", "Desserts"]
+  },
+  "08-15": {
+    "name": "Independence Day",
+    "tags": ["festive", "snacks"],
+    "cuisines": ["Street Food", "Biryani"]
+  },
+  "09-05": {
+    "name": "Onam",
+    "tags": ["south_indian", "veg", "festive"],
+    "cuisines": ["South Indian", "Desserts"]
+  },
+  "10-02": {
+    "name": "Gandhi Jayanti",
+    "tags": ["veg", "light"],
+    "cuisines": ["Healthy", "South Indian"]
+  },
+  "10-20": {
+    "name": "Navratri / Dussehra",
+    "tags": ["veg", "jain", "festive"],
+    "cuisines": ["North Indian", "Desserts"]
+  },
+  "11-08": {
+    "name": "Diwali",
+    "tags": ["sweets", "desserts", "festive"],
+    "cuisines": ["Desserts", "North Indian", "Street Food"]
+  },
+  "12-25": {
+    "name": "Christmas",
+    "tags": ["desserts", "festive"],
+    "cuisines": ["Desserts", "Healthy"]
+  }
+}
