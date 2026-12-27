@@ -39,15 +39,18 @@ def build_engine(settings: Settings | None = None, database_url: str | None = No
         return engine
 
     # PostgreSQL (Neon / Supabase / self-hosted)
+    # Pooled endpoints (e.g., Neon `-pooler` / PgBouncer) reject startup `options`.
+    pg_connect_args: dict[str, object] = {}
+    if "-pooler" not in url and "pgbouncer" not in url.lower():
+        pg_connect_args["options"] = f"-c statement_timeout={cfg.db_statement_timeout_ms}"
+
     return create_engine(
         url,
         pool_pre_ping=True,
-        pool_size=20,
-        max_overflow=10,
-        pool_timeout=3,
-        connect_args={
-            "options": f"-c statement_timeout={cfg.db_statement_timeout_ms}",
-        },
+        pool_size=5,
+        max_overflow=5,
+        pool_timeout=10,
+        connect_args=pg_connect_args,
         future=True,
     )
 
