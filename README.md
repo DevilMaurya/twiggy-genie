@@ -8,6 +8,32 @@ Twiggy is a full-stack food delivery platform across **6 Indian cities** (`Benga
 
 ---
 
+## Feature Status
+
+| ID | Feature | Status |
+| :--- | :--- | :--- |
+| **M1** | Auth & Profile (signup/login, diet, allergens, city, address, budget) | ✅ Complete |
+| **M2** | Commerce API (search, filters, Haversine ETA, menus, carts, 5-stage simulator, closed-venue block) | ✅ Complete |
+| **M3** | Remote MCP Server (`/mcp`, Streamable HTTP, Bearer auth, 8 typed tools, confirmation gate) | ✅ Complete |
+| **M4** | Genie Agent (multi-turn, clarifying Q, preview & next-turn confirmation) | ✅ Complete |
+| **M5** | Code-Level Guardrails (allergens, diet, closed venues, `> ₹2,000` double confirm, sanitizer, scope check) | ✅ Complete |
+| **M6** | Automated Eval Harness (30/30 passed, 0 violations) | ✅ Complete |
+| **G1** | Streaming replies with collapsible tool-call traces | ✅ Complete |
+| **G2** | Preference memory from past orders | ✅ Complete |
+| **G3** | Live order tracking pushed into chat (SSE + `Last-Event-ID`) | ✅ Complete |
+| **Bonus 1** | Voice ordering (`en-IN` / `hi-IN`, female Indian TTS, barge-in; Chrome Web Speech API MVP) | ✅ Complete |
+| **Bonus 2** | Hinglish & Devanagari Hindi ordering/confirmations | ✅ Complete |
+| **Bonus 3** | Group orders via shared link (`/group/[shareCode]`, guest join, SSE sync, host checkout) | ✅ Complete |
+| **Bonus 4** | Time-of-day (IST), Open-Meteo weather, & static Indian festival suggestions | ✅ Complete |
+| **Cloud STT/TTS** | Server-side `/api/voice/transcribe` & `/synthesize` proxy (returns `501` without cloud keys) | ⏸ Stubbed (MVP uses browser Web Speech) |
+
+## Test Logins & Automated Eval Access
+
+- **Web App (manual testing):** Sign up directly at `/login` on the live site (https://twiggy-genie-pi-ecru.vercel.app/login) or locally at `http://localhost:3000/login` — each user gets an isolated cart, order history, diet, allergens, city, and budget. *(No hardcoded shared admin password is stored in the public repo for security.)*
+- **Automated / MCP testing:** Use `POST /api/eval/token` (documented below) to mint a fresh, isolated user and Bearer token with any diet/allergen/city/budget profile.
+- **Live Backend:** `https://twiggy-backend-0bln.onrender.com` *(check `/health` first to wake Render's free tier if sleeping)*.
+- **Env Templates:** See [`backend/.env.example`](backend/.env.example) and [`frontend/.env.local.example`](frontend/.env.local.example).
+
 ## Architecture Overview
 
 ```mermaid
@@ -310,6 +336,18 @@ cd TwiggyCodebase\frontend
 npx tsc --noEmit
 npm run build
 ```
+
+---
+
+## AI Usage Log
+
+This project was built with **Google Antigravity** (agentic AI coding assistant) under human architectural direction and review:
+
+- **Architecture & Planning:** Synthesized HLD (`twiggy.pdf`) and module-wise LLD specs (`Mod 01`–`Mod 11`), defining strict plug-and-play contracts before writing code.
+- **Code Generation:** Scaffolded FastAPI backend modules (`Mod 01`–`Mod 11`), SQLAlchemy dual Postgres/SQLite models, Next.js 15 frontend views/components, `evals/runner.py`, and `pytest` suites.
+- **Debugging & Hardening:** Diagnosed and fixed Gemini 3.5 OpenAI-compat `extra_content` (`thought_signature`) forwarding, `place_order` confirmation turn-lock edge cases, Devanagari/Hinglish voice confirmations, food-only scope guardrails, `psycopg[binary]` & Neon `-pooler` compatibility, and CORS trailing-slash normalization.
+- **Verification:** Ran 47+ `pytest` tests, `tsc --noEmit` / `next build` (upgraded to `next@15.5.31` for `CVE-2025-66478`), live MCP Inspector / JSON-RPC verification, and the 30-intent M6 eval run against `gemini-3.5-flash-lite`.
+- **Runtime LLM in App:** Genie uses `gemini-3.5-flash-lite` (configurable via `LLM_PROVIDER` for `gemini`, `groq`, or `openrouter`) strictly through the 8 code-guarded MCP tools.
 
 ---
 
